@@ -25,7 +25,15 @@ npm run format   # Prettier
 | Ordem das seções            | `src/App.vue`         |
 | Título e metadados (SEO)    | `index.html`          |
 
-Os textos entre colchetes são provisórios e precisam ser trocados antes de publicar.
+As imagens ficam em `src/assets/images/` e vêm do Figma, convertidas para WebP.
+
+## Pendências antes de publicar
+
+Tudo em `src/content/site.ts`:
+
+- `storeUrl`: endereço da loja. Por enquanto os botões de compra levam ao cadastro de e-mail.
+- `join.action`: serviço que recebe os e-mails. Vazio, o formulário avisa que o cadastro não abriu.
+- `footerColumns`: links de ajuda e redes sociais, ainda sem `href`.
 
 ## Publicação
 

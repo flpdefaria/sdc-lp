@@ -1,11 +1,14 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import logo from '@/assets/logo.svg'
+import SpinLogo from '@/components/SpinLogo.vue'
 import { LOGO, MARGIN, sprayLogo } from '@/spray/paint'
 
 const canvas = ref<HTMLCanvasElement>()
 // Com "reduzir movimento" ativo no sistema, o logo aparece pronto.
 const done = ref(matchMedia('(prefers-reduced-motion: reduce)').matches)
+// Quem já começou a girar não precisa esperar a névoa sumir.
+const cleared = ref(false)
 let stop = () => {}
 let unmounted = false
 
@@ -43,8 +46,8 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <span class="spray" :class="{ 'is-done': done }">
-    <img class="spray__logo" :src="logo" alt="Street Dog Crew" width="382" height="351" />
+  <span class="spray" :class="{ 'is-done': done, 'is-cleared': cleared }">
+    <SpinLogo class="spray__logo" :enabled="done" @grab="cleared = true" />
     <canvas ref="canvas" class="spray__paint" :style="canvasBox" aria-hidden="true" />
   </span>
 </template>
@@ -57,11 +60,7 @@ onBeforeUnmount(() => {
   translate: -0.43% -0.23%;
 }
 
-/* Tamanho original do Figma, reduzido só quando a tela não comporta. */
 .spray__logo {
-  display: block;
-  width: min(382px, 80vw, 80vh * 382 / 351);
-  height: auto;
   opacity: 0;
 }
 
@@ -78,5 +77,9 @@ onBeforeUnmount(() => {
 .is-done .spray__paint {
   opacity: 0;
   transition: opacity 1.4s ease-out 0.3s;
+}
+
+.is-cleared .spray__paint {
+  visibility: hidden;
 }
 </style>

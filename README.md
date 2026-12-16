@@ -17,15 +17,16 @@ npm run format   # Prettier
 
 ## Onde mexer
 
-| O quê                    | Onde                  |
-| ------------------------ | --------------------- |
-| Página                   | `src/App.vue`         |
-| Efeito de spray          | `src/spray/`          |
-| Giro do logo             | `src/spin/`           |
-| Logo                     | `src/assets/logo.svg` |
-| Cor de fundo             | `src/assets/main.css` |
-| Título e metadados (SEO) | `index.html`          |
-| Imagem ao compartilhar   | `public/og.jpg`       |
+| O quê                    | Onde                                |
+| ------------------------ | ----------------------------------- |
+| Página                   | `src/App.vue`                       |
+| Muro e luz               | `src/wall/`, `src/assets/wall.webp` |
+| Efeito de spray          | `src/spray/`                        |
+| Giro do logo             | `src/spin/`                         |
+| Logo                     | `src/assets/logo.svg`               |
+| Cor de fundo             | `src/assets/main.css`               |
+| Título e metadados (SEO) | `index.html`                        |
+| Imagem ao compartilhar   | `public/og.jpg`                     |
 
 ## Publicação
 

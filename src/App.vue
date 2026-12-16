@@ -1,8 +1,10 @@
 <script setup lang="ts">
+import NightWall from '@/components/NightWall.vue'
 import SprayLogo from '@/components/SprayLogo.vue'
 </script>
 
 <template>
+  <NightWall />
   <main class="landing">
     <h1 class="landing__title"><SprayLogo /></h1>
   </main>

@@ -8,10 +8,10 @@ import StickerCollage from '@/components/StickerCollage.vue'
     <div class="container pack__inner">
       <StickerCollage class="pack__art" :width="788" :height="626" :items="site.pack.collage" />
       <div>
-        <p class="kicker">{{ site.pack.kicker }}</p>
-        <h2 class="title">{{ site.pack.title }}</h2>
-        <p class="lead pack__text">{{ site.pack.text }}</p>
-        <p class="pack__prices">
+        <p v-reveal class="kicker">{{ site.pack.kicker }}</p>
+        <h2 v-reveal="1" class="title">{{ site.pack.title }}</h2>
+        <p v-reveal="2" class="lead pack__text">{{ site.pack.text }}</p>
+        <p v-reveal:slap="3" class="pack__prices">
           <span class="title pack__price">{{ site.pack.price }}</span>
           <s class="pack__old"><span class="sr-only">Was </span>{{ site.pack.oldPrice }}</s>
         </p>

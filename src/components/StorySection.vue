@@ -6,16 +6,29 @@ import { site } from '@/content/site'
   <section id="about" class="story">
     <div class="container story__inner">
       <div class="story__copy">
-        <p class="kicker story__kicker">{{ site.story.kicker }}</p>
-        <h2 class="title story__title">{{ site.story.title }}</h2>
-        <p v-for="paragraph in site.story.paragraphs" :key="paragraph" class="lead story__text">
+        <p v-reveal class="kicker story__kicker">{{ site.story.kicker }}</p>
+        <h2 v-reveal="1" class="title story__title">{{ site.story.title }}</h2>
+        <p
+          v-for="paragraph in site.story.paragraphs"
+          :key="paragraph"
+          v-reveal
+          class="lead story__text"
+        >
           {{ paragraph }}
         </p>
         <ul class="story__facts">
-          <li v-for="fact in site.story.facts" :key="fact" class="kicker">{{ fact }}</li>
+          <li
+            v-for="(fact, index) in site.story.facts"
+            :key="fact"
+            v-reveal:slap="index"
+            class="kicker"
+          >
+            {{ fact }}
+          </li>
         </ul>
       </div>
       <img
+        v-reveal="1"
         class="story__art"
         :src="site.story.image.src"
         :alt="site.story.image.alt"

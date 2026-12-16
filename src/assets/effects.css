@@ -1,0 +1,56 @@
+/* Adesivos entram ampliados: evita rolagem lateral enquanto encolhem. */
+main {
+  overflow-x: clip;
+}
+
+/* Entrada ao rolar a página (diretiva v-reveal). */
+.reveal:not(.is-visible) {
+  opacity: 0;
+}
+
+.reveal.is-visible {
+  animation: 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) var(--reveal-delay, 0ms) backwards;
+}
+
+.reveal--up.is-visible {
+  animation-name: reveal-up;
+}
+
+.reveal--slap.is-visible {
+  animation-name: reveal-slap;
+  animation-duration: 0.45s;
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    translate: 0 36px;
+  }
+}
+
+@keyframes reveal-slap {
+  from {
+    opacity: 0;
+    scale: 1.5;
+  }
+
+  65% {
+    opacity: 1;
+    scale: 0.95;
+  }
+}
+
+/* Balanço de adesivo. Usa transform para somar à rotação de cada peça. */
+@keyframes wiggle {
+  25% {
+    transform: rotate(-4deg);
+  }
+
+  60% {
+    transform: rotate(3deg);
+  }
+
+  85% {
+    transform: rotate(-1deg);
+  }
+}

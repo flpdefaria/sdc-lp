@@ -17,13 +17,14 @@ npm run format   # Prettier
 
 ## Onde mexer
 
-| O quê                       | Onde                  |
-| --------------------------- | --------------------- |
-| Textos, links e menu        | `src/content/site.ts` |
-| Cores, fontes e espaçamento | `src/assets/main.css` |
-| Seções da página            | `src/components/`     |
-| Ordem das seções            | `src/App.vue`         |
-| Título e metadados (SEO)    | `index.html`          |
+| O quê                       | Onde                     |
+| --------------------------- | ------------------------ |
+| Textos, links e menu        | `src/content/site.ts`    |
+| Cores, fontes e espaçamento | `src/assets/main.css`    |
+| Efeitos e animações         | `src/assets/effects.css` |
+| Seções da página            | `src/components/`        |
+| Ordem das seções            | `src/App.vue`            |
+| Título e metadados (SEO)    | `index.html`             |
 
 As imagens ficam em `src/assets/images/` e vêm do Figma, convertidas para WebP.
 

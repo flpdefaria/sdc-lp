@@ -6,11 +6,16 @@ import CharacterSticker from '@/components/CharacterSticker.vue'
 <template>
   <section id="crew" class="crew">
     <div class="container">
-      <p class="kicker">{{ site.crew.kicker }}</p>
-      <h2 class="title">{{ site.crew.title }}</h2>
-      <p class="lead crew__text">{{ site.crew.text }}</p>
+      <p v-reveal class="kicker">{{ site.crew.kicker }}</p>
+      <h2 v-reveal="1" class="title">{{ site.crew.title }}</h2>
+      <p v-reveal="2" class="lead crew__text">{{ site.crew.text }}</p>
       <ul class="crew__list">
-        <li v-for="member in site.crew.members" :key="member.name" class="crew__card">
+        <li
+          v-for="(member, index) in site.crew.members"
+          :key="member.name"
+          v-reveal="index"
+          class="crew__card"
+        >
           <CharacterSticker
             class="crew__sticker"
             :image="member.image"
@@ -47,6 +52,9 @@ import CharacterSticker from '@/components/CharacterSticker.vue'
   border: 1px solid var(--sdc-border-subtle);
   border-radius: 24px;
   background: var(--sdc-bg-surface);
+  transition:
+    translate 0.25s,
+    border-color 0.25s;
 }
 
 .crew__sticker {
@@ -90,6 +98,17 @@ import CharacterSticker from '@/components/CharacterSticker.vue'
     --sticker-scale: 0.8;
 
     padding-inline: 20px;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .crew__card:hover {
+    border-color: var(--sdc-accent-yellow);
+    translate: 0 -8px;
+  }
+
+  .crew__card:hover .crew__sticker {
+    animation: wiggle 0.5s;
   }
 }
 </style>

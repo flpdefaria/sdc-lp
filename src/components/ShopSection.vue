@@ -8,13 +8,18 @@ import CharacterSticker from '@/components/CharacterSticker.vue'
     <div class="container">
       <div class="shop__head">
         <div>
-          <p class="kicker">{{ site.shop.kicker }}</p>
-          <h2 class="title">{{ site.shop.title }}</h2>
+          <p v-reveal class="kicker">{{ site.shop.kicker }}</p>
+          <h2 v-reveal="1" class="title">{{ site.shop.title }}</h2>
         </div>
         <a class="button button--ghost" :href="site.shop.cta.href">{{ site.shop.cta.label }}</a>
       </div>
       <ul class="shop__list">
-        <li v-for="product in site.shop.products" :key="product.name" class="product">
+        <li
+          v-for="(product, index) in site.shop.products"
+          :key="product.name"
+          v-reveal="index"
+          class="product"
+        >
           <div class="product__stage">
             <CharacterSticker
               class="product__sticker"
@@ -69,6 +74,9 @@ import CharacterSticker from '@/components/CharacterSticker.vue'
   overflow: hidden;
   border-radius: 24px;
   background: var(--sdc-bg-surface);
+  transition:
+    translate 0.25s,
+    box-shadow 0.25s;
 }
 
 .product__stage {
@@ -134,6 +142,17 @@ import CharacterSticker from '@/components/CharacterSticker.vue'
 
   .shop__list {
     grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .product:hover {
+    box-shadow: 8px 8px 0 #0f0f0f;
+    translate: -4px -8px;
+  }
+
+  .product:hover .product__sticker {
+    animation: wiggle 0.5s;
   }
 }
 </style>

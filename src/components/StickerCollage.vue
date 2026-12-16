@@ -18,7 +18,14 @@ const place = (item: CollageItem) => ({
 <template>
   <div>
     <div class="collage" :style="{ aspectRatio: `${width} / ${height}` }">
-      <img v-for="item in items" :key="item.src" :src="item.src" :style="place(item)" alt="" />
+      <img
+        v-for="(item, index) in items"
+        :key="item.src"
+        v-reveal:slap="index + 1"
+        :src="item.src"
+        :style="[place(item), { '--depth': index + 1 }]"
+        alt=""
+      />
     </div>
   </div>
 </template>
@@ -31,6 +38,18 @@ const place = (item: CollageItem) => ({
 .collage img {
   position: absolute;
   object-fit: contain;
+  /* --pointer-x/y (de -1 a 1) vêm da seção; cada camada se move mais que a anterior. */
+  translate: calc(var(--pointer-x, 0) * var(--depth) * 7px)
+    calc(var(--pointer-y, 0) * var(--depth) * 7px);
+  transition:
+    translate 0.4s ease-out,
+    scale 0.25s;
   filter: drop-shadow(0 10px 10px var(--sdc-shadow-lift));
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .collage img:hover {
+    scale: 1.06;
+  }
 }
 </style>

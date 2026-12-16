@@ -1,22 +1,43 @@
 <script setup lang="ts">
+import { ref } from 'vue'
 import { site } from '@/content/site'
 import StickerCollage from '@/components/StickerCollage.vue'
+
+const pointer = ref({ x: 0, y: 0 })
+
+// A colagem acompanha o mouse; toque e "reduzir movimento" ficam de fora.
+const canFollow = matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches
+
+function follow(event: PointerEvent) {
+  if (!canFollow || event.pointerType !== 'mouse') return
+  const box = (event.currentTarget as HTMLElement).getBoundingClientRect()
+  pointer.value = {
+    x: ((event.clientX - box.left) / box.width) * 2 - 1,
+    y: ((event.clientY - box.top) / box.height) * 2 - 1,
+  }
+}
 </script>
 
 <template>
-  <section id="top" class="hero">
+  <section
+    id="top"
+    class="hero"
+    :style="{ '--pointer-x': pointer.x, '--pointer-y': pointer.y }"
+    @pointermove="follow"
+    @pointerleave="pointer = { x: 0, y: 0 }"
+  >
     <div class="hero__stage">
       <div class="hero__copy">
-        <p class="kicker">{{ site.hero.kicker }}</p>
-        <h1 class="hero__title">{{ site.hero.title }}</h1>
-        <p class="lead hero__text">{{ site.hero.text }}</p>
-        <div class="hero__actions">
+        <p v-reveal class="kicker">{{ site.hero.kicker }}</p>
+        <h1 v-reveal="1" class="hero__title">{{ site.hero.title }}</h1>
+        <p v-reveal="2" class="lead hero__text">{{ site.hero.text }}</p>
+        <div v-reveal="3" class="hero__actions">
           <a class="button" :href="site.hero.primary.href">{{ site.hero.primary.label }}</a>
           <a class="button button--ghost" :href="site.hero.secondary.href">
             {{ site.hero.secondary.label }}
           </a>
         </div>
-        <p class="hero__proof">{{ site.hero.proof }}</p>
+        <p v-reveal="4" class="hero__proof">{{ site.hero.proof }}</p>
       </div>
       <StickerCollage class="hero__art" :width="650" :height="600" :items="site.hero.collage" />
     </div>

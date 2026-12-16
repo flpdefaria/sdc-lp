@@ -5,10 +5,15 @@ import { site } from '@/content/site'
 <template>
   <section class="slogans">
     <div class="container">
-      <p class="kicker">{{ site.slogans.kicker }}</p>
-      <h2 class="title">{{ site.slogans.title }}</h2>
+      <p v-reveal class="kicker">{{ site.slogans.kicker }}</p>
+      <h2 v-reveal="1" class="title">{{ site.slogans.title }}</h2>
       <ul class="slogans__list">
-        <li v-for="item in site.slogans.items" :key="item.text" :class="['slogan', item.look]">
+        <li
+          v-for="(item, index) in site.slogans.items"
+          :key="item.text"
+          v-reveal:slap="index"
+          :class="['slogan', item.look]"
+        >
           <div class="slogan__face">
             <span class="slogan__brand" aria-hidden="true">{{ site.name }}</span>
             <span class="slogan__text">{{ item.text }}</span>
@@ -146,6 +151,12 @@ import { site } from '@/content/site'
 
   .card {
     translate: 0 -22px;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .slogan:hover {
+    animation: wiggle 0.5s;
   }
 }
 </style>

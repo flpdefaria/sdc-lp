@@ -16,9 +16,9 @@ function submit(event: Event) {
   <section id="join" class="join">
     <div class="join__stage">
       <div class="join__copy">
-        <p class="kicker join__kicker">{{ site.join.kicker }}</p>
-        <h2 class="title">{{ site.join.title }}</h2>
-        <p class="lead join__text">{{ site.join.text }}</p>
+        <p v-reveal class="kicker join__kicker">{{ site.join.kicker }}</p>
+        <h2 v-reveal="1" class="title">{{ site.join.title }}</h2>
+        <p v-reveal="2" class="lead join__text">{{ site.join.text }}</p>
         <form
           class="join__form"
           method="post"
@@ -37,7 +37,7 @@ function submit(event: Event) {
         </form>
         <p class="join__message" role="status">{{ message }}</p>
       </div>
-      <img class="join__art" :src="site.join.image" alt="" loading="lazy" />
+      <img v-reveal:slap="2" class="join__art" :src="site.join.image" alt="" loading="lazy" />
     </div>
   </section>
 </template>

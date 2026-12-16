@@ -90,6 +90,29 @@ function closeWithEscape() {
   color: var(--sdc-accent-yellow);
 }
 
+/* Traço que se "pinta" sob o link */
+.header__nav a::after {
+  content: '';
+  display: block;
+  height: 3px;
+  margin-bottom: -5px;
+  translate: 0 2px;
+  background: var(--sdc-accent-yellow);
+  scale: 0 1;
+  transform-origin: left;
+  transition: scale 0.2s;
+}
+
+.header__nav a:hover::after {
+  scale: 1 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header__nav a::after {
+    transition: none;
+  }
+}
+
 .header__toggle {
   display: none;
 }

@@ -1,4 +1,5 @@
 import type { Directive } from 'vue'
+import { whenPageVisible } from '@/composables/intro'
 
 /**
  * Anima o elemento na primeira vez que ele entra na tela.
@@ -7,7 +8,7 @@ import type { Directive } from 'vue'
  */
 type Reveal = Directive<HTMLElement, number | undefined, string, 'slap'>
 
-const observers = new WeakMap<HTMLElement, IntersectionObserver>()
+const cleanups = new WeakMap<HTMLElement, () => void>()
 
 export const reveal: Reveal = {
   mounted(el, { arg, value = 0 }) {
@@ -25,8 +26,11 @@ export const reveal: Reveal = {
       },
       { rootMargin: '0px 0px -8% 0px' },
     )
-    observer.observe(el)
-    observers.set(el, observer)
+    const cancelWait = whenPageVisible(() => observer.observe(el))
+    cleanups.set(el, () => {
+      cancelWait()
+      observer.disconnect()
+    })
 
     // Sem as classes, o elemento volta a responder aos próprios efeitos de hover.
     el.addEventListener('animationend', function done(event) {
@@ -36,7 +40,7 @@ export const reveal: Reveal = {
     })
   },
   unmounted(el) {
-    observers.get(el)?.disconnect()
+    cleanups.get(el)?.()
   },
 }
 

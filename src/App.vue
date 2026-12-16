@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { introMounted } from '@/composables/intro'
+import IntroSplash from '@/components/IntroSplash.vue'
 import SiteHeader from '@/components/SiteHeader.vue'
 import HeroSection from '@/components/HeroSection.vue'
 import MarqueeBand from '@/components/MarqueeBand.vue'
@@ -13,6 +15,7 @@ import SiteFooter from '@/components/SiteFooter.vue'
 </script>
 
 <template>
+  <IntroSplash v-if="introMounted" />
   <SiteHeader />
   <main>
     <HeroSection />

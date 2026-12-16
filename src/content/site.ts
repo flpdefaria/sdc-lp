@@ -65,6 +65,9 @@ const storeUrl = '#join'
 export const site = {
   name: 'Street Dog Crew',
 
+  // Abertura animada, exibida uma vez por visita.
+  intro: { text: 'The street is home', image: heroTrio },
+
   nav: [
     { label: 'Streetwear', href: '#shop' },
     { label: 'The crew', href: '#crew' },

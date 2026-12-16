@@ -1,0 +1,82 @@
+<script setup lang="ts">
+import { onBeforeUnmount, onMounted, ref } from 'vue'
+import logo from '@/assets/logo.svg'
+import { LOGO, MARGIN, sprayLogo } from '@/spray/paint'
+
+const canvas = ref<HTMLCanvasElement>()
+// Com "reduzir movimento" ativo no sistema, o logo aparece pronto.
+const done = ref(matchMedia('(prefers-reduced-motion: reduce)').matches)
+let stop = () => {}
+let unmounted = false
+
+const percent = (value: number, total: number) => `${(value / total) * 100}%`
+const canvasBox = {
+  left: percent(-MARGIN, LOGO.width),
+  top: percent(-MARGIN, LOGO.height),
+  width: percent(LOGO.width + MARGIN * 2, LOGO.width),
+  height: percent(LOGO.height + MARGIN * 2, LOGO.height),
+}
+
+async function loadLetters() {
+  const response = await fetch(logo, { signal: AbortSignal.timeout(5000) })
+  if (!response.ok) throw new Error(`logo.svg: ${response.status}`)
+  const svg = new DOMParser().parseFromString(await response.text(), 'image/svg+xml')
+  return [...svg.querySelectorAll('path')].map((path) => new Path2D(path.getAttribute('d') ?? ''))
+}
+
+onMounted(async () => {
+  if (done.value) return
+  try {
+    const letters = await loadLetters()
+    if (unmounted || !canvas.value) return
+    stop = sprayLogo(canvas.value, letters, () => (done.value = true))
+  } catch {
+    // Sem o efeito, o logo ainda precisa aparecer.
+    done.value = true
+  }
+})
+
+onBeforeUnmount(() => {
+  unmounted = true
+  stop()
+})
+</script>
+
+<template>
+  <span class="spray" :class="{ 'is-done': done }">
+    <img class="spray__logo" :src="logo" alt="Street Dog Crew" width="382" height="351" />
+    <canvas ref="canvas" class="spray__paint" :style="canvasBox" aria-hidden="true" />
+  </span>
+</template>
+
+<style scoped>
+.spray {
+  display: block;
+  position: relative;
+  /* Compensa a margem do SVG exportado: posição exata do Figma em 1440 × 900. */
+  translate: -0.43% -0.23%;
+}
+
+/* Tamanho original do Figma, reduzido só quando a tela não comporta. */
+.spray__logo {
+  display: block;
+  width: min(382px, 80vw, 80vh * 382 / 351);
+  height: auto;
+  opacity: 0;
+}
+
+.spray__paint {
+  position: absolute;
+  pointer-events: none;
+}
+
+/* No fim, névoa e escorridos somem e fica só o logo original. */
+.is-done .spray__logo {
+  opacity: 1;
+}
+
+.is-done .spray__paint {
+  opacity: 0;
+  transition: opacity 1.4s ease-out 0.3s;
+}
+</style>

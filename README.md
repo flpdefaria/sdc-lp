@@ -20,6 +20,7 @@ npm run format   # Prettier
 | O quê                    | Onde                  |
 | ------------------------ | --------------------- |
 | Página                   | `src/App.vue`         |
+| Efeito de spray          | `src/spray/`          |
 | Logo                     | `src/assets/logo.svg` |
 | Cor de fundo             | `src/assets/main.css` |
 | Título e metadados (SEO) | `index.html`          |

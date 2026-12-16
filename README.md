@@ -26,3 +26,9 @@ npm run format   # Prettier
 | Título e metadados (SEO)    | `index.html`          |
 
 Os textos entre colchetes são provisórios e precisam ser trocados antes de publicar.
+
+## Publicação
+
+Cada push na `main` publica o site no GitHub Pages pelo workflow `.github/workflows/deploy.yml`.
+
+Domínio: `streetdogcrewaus.com`, configurado em Settings > Pages, com o DNS no GoDaddy.

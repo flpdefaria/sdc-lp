@@ -2,7 +2,6 @@
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import logo from '@/assets/logo.svg'
 import SpinLogo from '@/components/SpinLogo.vue'
-import { nozzle } from '@/wall/light'
 import { LOGO, MARGIN, sprayLogo } from '@/spray/paint'
 
 const canvas = ref<HTMLCanvasElement>()
@@ -28,33 +27,20 @@ async function loadLetters() {
   return [...svg.querySelectorAll('path')].map((path) => new Path2D(path.getAttribute('d') ?? ''))
 }
 
-function finish() {
-  nozzle.value = undefined
-  done.value = true
-}
-
 onMounted(async () => {
   if (done.value) return
   try {
     const letters = await loadLetters()
     if (unmounted || !canvas.value) return
-    const box = canvas.value.getBoundingClientRect()
-    const scale = box.width / (LOGO.width + MARGIN * 2)
-    stop = sprayLogo(canvas.value, letters, {
-      onAim: ([x, y]) => {
-        nozzle.value = { x: box.left + (x + MARGIN) * scale, y: box.top + (y + MARGIN) * scale }
-      },
-      onDone: finish,
-    })
+    stop = sprayLogo(canvas.value, letters, () => (done.value = true))
   } catch {
     // Sem o efeito, o logo ainda precisa aparecer.
-    finish()
+    done.value = true
   }
 })
 
 onBeforeUnmount(() => {
   unmounted = true
-  nozzle.value = undefined
   stop()
 })
 </script>

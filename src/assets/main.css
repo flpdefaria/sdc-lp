@@ -1,3 +1,11 @@
+html {
+  /* Dois toques acendem a lanterna, em vez de dar zoom ou selecionar; a pinça continua. */
+  touch-action: pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
 body {
   margin: 0;
   background: #000;

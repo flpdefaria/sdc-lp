@@ -14,19 +14,22 @@ const dog = ref<HTMLCanvasElement>()
 let stop = () => {}
 
 onMounted(() => {
-  const moveDog = dog.value && createDog(dog.value, wallUrl)
+  // Com "reduzir movimento" ativo no sistema, fica só a lanterna.
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+  const moveDog = dog.value && !still ? createDog(dog.value, wallUrl) : undefined
 
   // Direto no estilo: muda a cada quadro e não precisa passar pelo Vue.
-  stop = startLight(({ x, y }) => {
+  stop = startLight(({ x, y }, lit) => {
     if (!light.value || !bricks.value) return
+    light.value.classList.toggle('is-lit', lit)
     light.value.style.transform = `translate3d(${x}px, ${y}px, 0)`
     // O muro anda ao contrário da luz e, assim, fica parado na tela.
     bricks.value.style.transform = `translate3d(${-x}px, ${-y}px, 0)`
 
-    const reveal = (y / innerHeight - DOG_FROM) / (DOG_FULL - DOG_FROM)
+    const reveal = !lit ? 0 : (y / innerHeight - DOG_FROM) / (DOG_FULL - DOG_FROM)
     moveDog?.(
       performance.now(),
-      { x, y },
+      lit ? { x, y } : undefined,
       light.value.offsetWidth / 2,
       Math.max(0, Math.min(1, reveal)),
     )
@@ -45,7 +48,6 @@ onBeforeUnmount(() => stop())
     </div>
     <canvas ref="dog" class="wall__dog" />
   </div>
-  <div class="footer-touch" aria-hidden="true" />
 </template>
 
 <style scoped>
@@ -56,7 +58,6 @@ onBeforeUnmount(() => stop())
   inset: 0;
   z-index: -1;
   overflow: hidden;
-  animation: wall-in 1.2s ease-out;
 }
 
 /* Janela do tamanho da luz: fora dela é só o preto da página. */
@@ -66,7 +67,15 @@ onBeforeUnmount(() => stop())
   left: calc(var(--radius) * -1);
   width: calc(var(--radius) * 2);
   height: calc(var(--radius) * 2);
+  opacity: 0;
+  transition: opacity 0.12s ease-out;
   will-change: transform;
+}
+
+/* Falha uma vez antes de firmar, como lanterna velha. */
+.wall__light.is-lit {
+  opacity: 1;
+  animation: switch-on 0.38s linear;
 }
 
 .wall__cut {
@@ -112,24 +121,24 @@ onBeforeUnmount(() => stop())
   filter: blur(0.8px);
 }
 
-/* No rodapé o dedo move a lanterna, em vez de tentar rolar a página. */
-.footer-touch {
-  position: fixed;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: 28vh;
-  touch-action: none;
-}
-
-@keyframes wall-in {
-  from {
+@keyframes switch-on {
+  0% {
     opacity: 0;
+  }
+  20% {
+    opacity: 0.8;
+  }
+  45% {
+    opacity: 0.2;
+  }
+  75%,
+  100% {
+    opacity: 1;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .wall {
+  .wall__light.is-lit {
     animation: none;
   }
 }

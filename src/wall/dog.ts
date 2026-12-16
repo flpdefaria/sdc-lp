@@ -264,7 +264,7 @@ export function createDog(canvas: HTMLCanvasElement, wallUrl: string) {
     since = 0
   }
 
-  function live(delta: number, light: Spot, radius: number, scale: number) {
+  function live(delta: number, light: Spot | undefined, radius: number, scale: number) {
     since += delta
     pose.time += delta
 
@@ -276,7 +276,9 @@ export function createDog(canvas: HTMLCanvasElement, wallUrl: string) {
       become('running')
     }
 
-    const distance = Math.hypot(light.x - x, light.y - (innerHeight - 70 * scale)) / radius
+    const distance = light
+      ? Math.hypot(light.x - x, light.y - (innerHeight - 70 * scale)) / radius
+      : Infinity
     if (mood === 'caught') {
       if (distance > FREE_AT) become('recovering')
     } else if (distance < CAUGHT_AT) {
@@ -341,8 +343,8 @@ export function createDog(canvas: HTMLCanvasElement, wallUrl: string) {
     ctx.restore()
   }
 
-  /** `reveal` (0 a 1) é o quanto a luz já desceu até o rodapé. */
-  return (now: number, light: Spot, radius: number, reveal: number) => {
+  /** `light` vazio é a lanterna apagada; `reveal` (0 a 1) é o quanto a luz já desceu até o rodapé. */
+  return (now: number, light: Spot | undefined, radius: number, reveal: number) => {
     if (!ctx) return
     if (canvas.clientWidth !== width || canvas.clientHeight !== height) {
       width = canvas.clientWidth

@@ -61,11 +61,7 @@ const scatter = () => (Math.random() + Math.random() + Math.random()) / 1.5 - 1
  * traço revela a forma exata; névoa, respingos e escorridos ficam por fora.
  * Devolve como interromper.
  */
-export function sprayLogo(
-  canvas: HTMLCanvasElement,
-  paths: Path2D[],
-  { onAim, onDone }: { onAim: (point: Point) => void; onDone: () => void },
-) {
+export function sprayLogo(canvas: HTMLCanvasElement, paths: Path2D[], onDone: () => void) {
   const ctx = canvas.getContext('2d')
   if (!ctx) {
     onDone()
@@ -152,7 +148,6 @@ export function sprayLogo(
       if (target > painted[i]!) {
         paintMove(move, painted[i]!, target)
         painted[i] = target
-        onAim(move.points[target - 1]!)
       }
       // Ao terminar a letra, a tinta assenta e fecha as falhas.
       if (move.last && clock > move.end && clock < move.end + 400) {

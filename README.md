@@ -17,25 +17,13 @@ npm run format   # Prettier
 
 ## Onde mexer
 
-| O quê                       | Onde                             |
-| --------------------------- | -------------------------------- |
-| Textos, links e menu        | `src/content/site.ts`            |
-| Cores, fontes e espaçamento | `src/assets/main.css`            |
-| Efeitos e animações         | `src/assets/effects.css`         |
-| Abertura animada            | `src/components/IntroSplash.vue` |
-| Seções da página            | `src/components/`                |
-| Ordem das seções            | `src/App.vue`                    |
-| Título e metadados (SEO)    | `index.html`                     |
-
-As imagens ficam em `src/assets/images/` e vêm do Figma, convertidas para WebP.
-
-## Pendências antes de publicar
-
-Tudo em `src/content/site.ts`:
-
-- `storeUrl`: endereço da loja. Por enquanto os botões de compra levam ao cadastro de e-mail.
-- `join.action`: serviço que recebe os e-mails. Vazio, o formulário avisa que o cadastro não abriu.
-- `footerColumns`: links de ajuda e redes sociais, ainda sem `href`.
+| O quê                    | Onde                  |
+| ------------------------ | --------------------- |
+| Página                   | `src/App.vue`         |
+| Logo                     | `src/assets/logo.svg` |
+| Cor de fundo             | `src/assets/main.css` |
+| Título e metadados (SEO) | `index.html`          |
+| Imagem ao compartilhar   | `public/og.jpg`       |
 
 ## Publicação
 
